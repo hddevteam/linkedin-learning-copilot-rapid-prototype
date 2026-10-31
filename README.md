@@ -1,2 +1,22 @@
-# linkedin-learning-copilot-rapid-prototype
-Course practice repository for building a training management app with GitHub Copilot
+# GitHub Copilot 快速原型
+
+本仓库配合课程，使用 GitHub Copilot 逐步构建一个公司内训管理 Web 应用原型。
+
+## 开始学习
+
+1. 准备 Visual Studio Code、Git 和可以使用 Agent 模式的 GitHub Copilot。
+2. 克隆本仓库，并在 Visual Studio Code 中打开项目文件夹。
+3. 切换到 `00_03` 分支，从课程起点开始跟做。
+
+```bash
+git switch 00_03
+```
+
+起始分支不包含已完成的业务代码。后续随课程逐步澄清需求、制定计划，并准备项目环境。
+
+## 学习提示
+
+- 执行 Copilot 建议的命令之前，先检查命令的作用和目标。
+- 审阅文件变更，运行适当的测试，并检查应用的实际结果。
+- Git 不会自动提交你的修改；切换分支前，请先处理或保存未提交的工作。
+- 课程原型使用虚构数据，不要在练习中使用真实员工信息或其他敏感数据。
