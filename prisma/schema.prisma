@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Course {
+  id              String       @id
+  title           String
+  summary         String?
+  category        String
+  instructors     String
+  durationLabel   String
+  durationSeconds Int
+  durationMinutes Int
+  releaseLabel    String
+  sourceUrl       String
+  isActive        Boolean      @default(true)
+  enrollments     Enrollment[]
+  chapters        Chapter[]
+}
+
+model Chapter {
+  id        Int      @id @default(autoincrement())
+  courseId  String
+  title     String
+  sortOrder Int
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons   Lesson[]
+
+  @@unique([courseId, sortOrder])
+}
+
+model Lesson {
+  id              Int     @id @default(autoincrement())
+  chapterId       Int
+  title           String
+  sortOrder       Int
+  durationSeconds Int?
+  chapter         Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([chapterId, sortOrder])
+}
+
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  courseId   String
+  learnerKey String
+  enrolledAt DateTime
+  course     Course   @relation(fields: [courseId], references: [id])
+  progress   Progress?
+
+  @@unique([courseId, learnerKey])
+}
+
+model Progress {
+  id              Int        @id @default(autoincrement())
+  enrollmentId    Int        @unique
+  status          String
+  percentComplete Int
+  updatedAt       DateTime
+  enrollment      Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+}
