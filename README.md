@@ -40,6 +40,12 @@ API 测试使用单独的临时数据库；浏览器测试使用专用 `data/e2e
 
 Azure 部署须单独审批并验证持久化、访问控制与费用；这些本地命令不等于生产部署。
 
+### 复用验证步骤
+
+本仓库提供最小 [verify-prototype Skill](./.github/skills/verify-prototype/SKILL.md)，记录已完成修改后的验收步骤。它复用上述 npm 命令，不增加执行权限，不自动复位演示数据。
+
+课程在 `03_02` 制作、`03_03` 复用这份做法；`prototype` 提供参考文件不代表早期教学分支也有 Skill。当前结构与命令可以验证，IDE 自动发现和调用需在实际 Copilot 环境核对；不把手动运行命令称为已经验证 Skill 调用。
+
 ## 开始学习
 
 1. 准备 Visual Studio Code、Git 和可以使用 Agent 模式的 GitHub Copilot。
