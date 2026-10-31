@@ -61,7 +61,7 @@ export function loadCatalog(): CatalogCourse[] {
     const url = new URL(sourceUrl);
     if (url.protocol !== "https:" || url.hostname !== "www.linkedin.com") throw new Error(`来源地址无效：${id}`);
     return {
-      id, title: field("title"), summary: null, category: field("category"),
+      id, title: field("title"), summary: field("summary"), category: field("category"),
       instructors: field("instructors"), durationLabel, durationSeconds,
       durationMinutes: Math.ceil(durationSeconds / 60), releaseLabel, sourceUrl, isActive: true,
     };

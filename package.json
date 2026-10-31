@@ -11,6 +11,7 @@
     "db:setup": "prisma migrate deploy && prisma generate && tsx server/seed.ts",
     "db:setup:e2e": "prisma migrate deploy && prisma generate && tsx server/seed.ts --confirm-local-reset",
     "db:seed": "tsx server/seed.ts",
+    "db:update-catalog": "tsx server/sync-catalog.ts",
     "db:reset": "tsx server/seed.ts --confirm-local-reset",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",

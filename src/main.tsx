@@ -94,7 +94,7 @@ function App() {
       <p className="eyebrow">用 COPILOT 构建 · 用实际结果验证</p>
       <h1>从一门课程，开始下一步学习</h1>
       <p>浏览讲师课程，体验报名、学习进度与管理汇总。</p>
-      <p className="disclaimer">课程目录为讲师公开元数据；报名与进度均为本地模拟，不与 LinkedIn Learning 同步。</p>
+      <p className="disclaimer">课程目录为讲师公开元数据，简介为本地整理摘要；报名与进度均为模拟，不与 LinkedIn Learning 同步。</p>
     </div>
     <nav aria-label="主导航">
       <button aria-current={view === "catalog" ? "page" : undefined} onClick={() => setView("catalog")}>课程目录</button>

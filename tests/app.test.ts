@@ -49,11 +49,17 @@ describe("本地课程原型", () => {
     expect(catalog[0].durationSeconds).toBe(3084);
     expect(catalog[6].title).toContain("Word, Excel");
     expect(catalog[1].instructors).toContain("Nick Walter");
+    expect(catalog.every((course) => typeof course.summary === "string" && course.summary.length > 0)).toBe(true);
+    expect(catalog[0].summary).toContain("确认数据范围");
     expect(() => parseDuration("未知时长")).toThrow("无法解析");
   });
   it("健康检查与实际数据库和课程列表连通", async () => {
     expect((await fetch(`${baseUrl}/api/health`)).status).toBe(200);
-    expect(await (await fetch(`${baseUrl}/api/courses`)).json()).toHaveLength(15);
+    const courses = await (await fetch(`${baseUrl}/api/courses`)).json();
+    expect(courses).toHaveLength(15);
+    expect(courses).toEqual(expect.arrayContaining(
+      catalog.map((course) => expect.objectContaining({ id: course.id, summary: course.summary })),
+    ));
   });
   it("15 门课程都有真实导入的只读目录，未知时长不补造", async () => {
     expect(await client.chapter.count()).toBe(78);

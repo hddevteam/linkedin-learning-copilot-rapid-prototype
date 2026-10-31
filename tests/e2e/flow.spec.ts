@@ -5,6 +5,8 @@ test("目录、报名、刷新、进度和管理汇总", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "课程目录", exact: true })).toBeVisible();
   await expect(page.locator(".course")).toHaveCount(15);
   const first = page.locator(".course").first();
+  await expect(first.locator(".description").first()).toContainText("确认数据范围");
+  await expect(page.locator("main")).not.toContainText("课程简介待讲师补充核准");
   await first.getByRole("button", { name: "展开课程目录" }).click();
   await expect(first.getByRole("heading", { level: 4 })).toHaveCount(5);
   await first.getByRole("button", { name: "收起课程目录" }).click();
