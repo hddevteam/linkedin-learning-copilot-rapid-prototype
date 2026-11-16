@@ -74,3 +74,16 @@
 - 从 `data/catalog.csv` 导入课程基础信息，从 `data/chapters.csv` 导入课程章节和课时；通过 `courseSlug` 关联课程。
 - 提供可重复执行的 seed/import 命令，用于首次导入和必要的数据重建；应用每次启动时不自动覆盖数据库中的数据。
 - CSV 中的课程和课时是课程目录基础数据，不代表员工学习进度。报名记录和“未开始”“进行中”“已完成”状态应保存在 SQLite 中，并作为员工视图、负责人报名名单和课程统计的共同数据来源。
+
+## 8. 本地启动与演示
+
+项目根目录提供 `.nvmrc`，使用 Node.js 24 和 npm。首次运行时复制 `.env.example` 为 `.env`，然后执行：
+
+```powershell
+npm install
+npm run db:migrate -- --name init
+npm run db:seed
+npm run dev
+```
+
+开发服务器默认在 `http://127.0.0.1:5173`，API 在 `http://127.0.0.1:3001`。员工与培训负责人可通过顶部角色切换体验；员工视图可切换演示员工。`npm run db:seed` 可重复执行：更新 CSV 中的课程与课时，但不会覆盖课程上下架状态、已创建的课程或已有的报名学习状态。

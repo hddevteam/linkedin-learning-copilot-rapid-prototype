@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Course {
+  slug          String       @id
+  title         String
+  category      String
+  instructors   String
+  durationLabel String
+  releaseLabel  String
+  summary       String
+  sourceUrl     String
+  archived      Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  chapters      Chapter[]
+  enrollments   Enrollment[]
+
+  @@index([archived, category])
+}
+
+model Chapter {
+  id         String   @id @default(cuid())
+  courseSlug String
+  title      String
+  order      Int
+  course     Course   @relation(fields: [courseSlug], references: [slug], onDelete: Cascade)
+  lessons    Lesson[]
+
+  @@unique([courseSlug, order])
+  @@index([courseSlug])
+}
+
+model Lesson {
+  id         String   @id @default(cuid())
+  chapterId  String
+  title      String
+  order      Int
+  duration   String?
+  chapter    Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([chapterId, order])
+  @@index([chapterId])
+}
+
+model Enrollment {
+  id          String   @id @default(cuid())
+  courseSlug  String
+  employeeId  String
+  employeeName String
+  status      String   @default("NOT_STARTED")
+  enrolledAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  course      Course   @relation(fields: [courseSlug], references: [slug], onDelete: Cascade)
+
+  @@unique([courseSlug, employeeId])
+  @@index([employeeId, status])
+  @@index([courseSlug, status])
+}
