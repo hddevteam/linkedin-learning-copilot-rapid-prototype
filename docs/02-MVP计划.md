@@ -75,6 +75,49 @@
 - 提供可重复执行的 seed/import 命令，用于首次导入和必要的数据重建；应用每次启动时不自动覆盖数据库中的数据。
 - CSV 中的课程和课时是课程目录基础数据，不代表员工学习进度。报名记录和“未开始”“进行中”“已完成”状态应保存在 SQLite 中，并作为员工视图、负责人报名名单和课程统计的共同数据来源。
 
+### 项目结构与数据流
+
+#### 主要目录和入口
+
+- `data/`：课程目录及章节、课时的 CSV 源文件。
+- `src/App.tsx`：React 页面、数据请求和页面交互。
+- `src/server/`：后端 API、数据库连接及 CSV 导入脚本。
+- `src/shared/types.ts`：前后端共用的数据类型。
+- `src/generated/prisma/`：Prisma 自动生成的数据库访问代码，不要手动编辑。
+- `prisma/`：数据库结构、迁移记录和本地 SQLite 数据库。
+- `docs/`：需求、计划和项目说明文档。
+
+#### 数据如何到达页面
+
+```mermaid
+flowchart TD
+    subgraph import["导入课程目录（npm run db:seed）"]
+        catalog["data/catalog.csv<br/>课程基本信息"]
+        chapters["data/chapters.csv<br/>章节和课时"]
+        importer["src/server/import-catalog.ts"]
+        catalog --> importer
+        chapters --> importer
+    end
+
+    importer --> db[("SQLite<br/>prisma/dev.db")]
+
+    subgraph app["应用运行时"]
+        api["Express API<br/>src/server/index.ts"]
+        proxy["Vite 将 /api 请求转发给 API"]
+        page["React 页面<br/>src/App.tsx"]
+        db --> api
+        page --> proxy --> api
+        api --> page
+    end
+
+    enrollments["报名与学习状态<br/>通过 API 写入 SQLite"] --> db
+    page -->|"课程列表、详情、个人学习记录"| api
+```
+
+- 页面不直接读取 CSV。运行 `npm run db:seed` 后，导入脚本把课程数据写入 SQLite；前端再通过 API 获取并显示。
+- CSV 是课程目录的来源；报名记录和学习状态保存在 SQLite 中，供员工学习页面和负责人统计共同使用。
+- 课程列表和课程详情通过课程 API 获取；报名及学习记录通过报名 API 读写。开发环境中的 Vite 会把 `/api` 请求转发给后端。
+
 ## 8. 本地启动与演示
 
 项目根目录提供 `.nvmrc`，使用 Node.js 24 和 npm。首次运行时复制 `.env.example` 为 `.env`，然后执行：
